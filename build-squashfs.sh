@@ -283,6 +283,7 @@ installWithAptss install live-task-recommended live-task-standard live-config-sy
 installWithAptss install live-config-gxde -y
 installWithAptss install fcitx5-frontend-all fcitx5-pinyin fcitx5-chinese-addons libime-bin libudisks2-qt5-0 fcitx5 -y
 installWithAptss install gxde-freewb -y
+installWithAptss install msime-linux -y
 # 
 
 installWithAptss update -o Acquire::Check-Valid-Until=false
