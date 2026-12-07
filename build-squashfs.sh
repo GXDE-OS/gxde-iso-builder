@@ -283,7 +283,14 @@ installWithAptss install live-task-recommended live-task-standard live-config-sy
 installWithAptss install live-config-gxde -y
 installWithAptss install fcitx5-frontend-all fcitx5-chinese-addons libime-bin libudisks2-qt5-0 fcitx5 -y
 installWithAptss install gxde-freewb -y
-installWithAptss install wowtype -y
+# 当前 GXDE 源提供 WowType 及万象词库的架构是 amd64、arm64、i386；
+# loong64/riscv64 等待对应版本包发布，mips64el 保留现有输入法。
+# 显式安装万象词库，避免构建环境关闭 Recommends 后 ISO 缺少默认词库。
+case "${arch}" in
+    amd64|arm64|i386)
+        installWithAptss install wowtype wowtype-data-wanxiang -y
+        ;;
+esac
 # 
 
 installWithAptss update -o Acquire::Check-Valid-Until=false
