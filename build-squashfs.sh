@@ -312,7 +312,6 @@ elif [[ ${arch} == amd64 ]]; then
     chrootCommand aptss update -o Acquire::Check-Valid-Until=false
     chrootCommand aptss install firefox-spark -y
     chrootCommand aptss install spark-deepin-cloud-print spark-deepin-cloud-scanner -y
-    installWithAptss install dummyapp-wps-office dummyapp-spark-deepin-wine-runner -y
     if [[ ${codename} != "hetao" ]]; then
         installWithAptss install boot-repair -y
     fi
@@ -320,7 +319,6 @@ elif [[ ${arch} == arm64 ]]; then
     installWithAptss install spark-store -y
     chrootCommand aptss update -o Acquire::Check-Valid-Until=false
     chrootCommand aptss install firefox-spark -y
-    installWithAptss install dummyapp-wps-office dummyapp-spark-deepin-wine-runner -y
 elif [[ ${arch} == "mips64el" ]]; then
     installWithAptss install loongsonapplication -y
     installWithAptss install firefox-esr firefox-esr-l10n-all -y
@@ -346,7 +344,7 @@ installWithAptss purge  mlterm mlterm-tiny deepin-terminal-gtk -y
 installWithAptss purge deepin-terminal ibus systemsettings -y
 installWithAptss purge lightdm -y
 installWithAptss purge deepin-wine8-stable breeze-* mpv ghostty -y
-installWithAptss purge onboard onboard-common onboard-data gxde-dock-onboard-plugin -y
+installWithAptss purge onboard onboard-common onboard-data gxde-dock-onboard-plugin x11vnc -y
 # 删除交叉构建时错误生成的内核文件
 sudo rm -fv $debianRootfsPath/boot/vmlinuz-* 
 sudo rm -fv $debianRootfsPath/boot/initrd.img-* 
