@@ -311,6 +311,8 @@ elif [[ ${arch} == amd64 ]]; then
     installWithAptss install spark-store -y
     chrootCommand aptss update -o Acquire::Check-Valid-Until=false
     chrootCommand aptss install firefox-spark -y
+    # 安装 APM（琥珀程序管理器），当前仅 amd64/arm64 可用
+    chrootCommand aptss install apm -y
     chrootCommand aptss install spark-deepin-cloud-print spark-deepin-cloud-scanner -y
     if [[ ${codename} != "hetao" ]]; then
         installWithAptss install boot-repair -y
@@ -319,6 +321,7 @@ elif [[ ${arch} == arm64 ]]; then
     installWithAptss install spark-store -y
     chrootCommand aptss update -o Acquire::Check-Valid-Until=false
     chrootCommand aptss install firefox-spark -y
+    chrootCommand aptss install apm -y
 elif [[ ${arch} == "mips64el" ]]; then
     installWithAptss install loongsonapplication -y
     installWithAptss install firefox-esr firefox-esr-l10n-all -y
