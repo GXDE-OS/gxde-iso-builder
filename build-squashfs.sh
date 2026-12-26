@@ -346,6 +346,10 @@ fi
 installWithAptss purge  mlterm mlterm-tiny deepin-terminal-gtk -y
 installWithAptss purge deepin-terminal ibus systemsettings -y
 installWithAptss purge lightdm -y
+if sudo test -e "$debianRootfsPath/usr/lib/systemd/system/gxdm.service" && sudo test -x "$debianRootfsPath/usr/bin/gxdm"; then
+    echo "/usr/bin/gxdm" | sudo tee "$debianRootfsPath/etc/X11/default-display-manager" > /dev/null
+    chrootCommand ln -sf /usr/lib/systemd/system/gxdm.service /etc/systemd/system/display-manager.service
+fi
 installWithAptss purge deepin-wine8-stable breeze-* mpv ghostty -y
 installWithAptss purge onboard onboard-common onboard-data x11vnc -y
 # 删除交叉构建时错误生成的内核文件
