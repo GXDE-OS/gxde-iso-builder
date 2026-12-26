@@ -219,7 +219,7 @@ if [[ ${arch} == "mips64el" ]]; then
     sudo cp -rv $programPath/EFI-mips64el $mipsInstallerPath/EFI
     UNMount $mipsInstallerPath
     cd $mipsInstallerPath
-    mksquashfs * ../installer.squashfs
+    mksquashfs * ../installer.squashfs -comp xz
     cd ..
 fi
 
@@ -425,7 +425,7 @@ UNMount $debianRootfsPath
 cd $debianRootfsPath
 set -e
 sudo rm -rf ../filesystem.squashfs
-sudo mksquashfs * ../filesystem.squashfs
+sudo mksquashfs * ../filesystem.squashfs -comp xz
 cd ..
 #du -h filesystem.squashfs
 # 构建 ISO
