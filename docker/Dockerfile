@@ -6,7 +6,7 @@ CMD startdde
 
 # 替换为国内源以及添加 non-free 源
 COPY ../99bookworm-backports /etc/apt/preferences.d/
-RUN sed -i "s/deb.debian.org/mirrors.cernet.edu.cn/g" /etc/apt/sources.list.d/* \
+RUN sed -i "s/deb.debian.org/mirrors.aliyun.com/g" /etc/apt/sources.list.d/* \
  && sed -i "s/main/main contrib non-free non-free-firmware/g" /etc/apt/sources.list.d/* \
  && apt update \
  && apt install ca-certificates -y

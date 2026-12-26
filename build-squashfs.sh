@@ -189,7 +189,7 @@ if [[ ${arch} == "mips64el" ]]; then
             sudo cp DaoXiangHu-testing /usr/share/debootstrap/scripts/ -v
     fi
 #    sudo debootstrap --no-check-gpg --arch ${arch} \
-#            buster $mipsInstallerPath https://mirror.nju.edu.cn/debian-archive/debian/
+#            buster $mipsInstallerPath https://mirrors.aliyun.com/debian-archive/debian/
     sudo debootstrap --no-check-gpg --exclude=usr-is-merged,traceroute --arch ${arch} \
             DaoXiangHu-testing $mipsInstallerPath http://ftp.loongnix.cn/os/loongnix/20/mips64el/
     echo "deb [trusted=true] http://ftp.loongnix.cn/os/loongnix/20/mips64el/ DaoXiangHu-testing main contrib non-free" | sudo tee $mipsInstallerPath/etc/apt/sources.list
@@ -197,7 +197,7 @@ if [[ ${arch} == "mips64el" ]]; then
     sudo $programPath/pardus-chroot $mipsInstallerPath
     sudo env DEBIAN_FRONTEND=noninteractive chroot $mipsInstallerPath /usr/bin/apt update -o Acquire::Check-Valid-Until=false
     sudo env DEBIAN_FRONTEND=noninteractive chroot $mipsInstallerPath apt install wget -y
-    sudo chroot $mipsInstallerPath wget https://mirror.nju.edu.cn/debian-archive/debian/pool/main/t/traceroute/traceroute_2.1.0-2_mips64el.deb
+    sudo chroot $mipsInstallerPath wget https://mirrors.aliyun.com/debian-archive/debian/pool/main/t/traceroute/traceroute_2.1.0-2_mips64el.deb
     sudo env DEBIAN_FRONTEND=noninteractive chroot $mipsInstallerPath apt install ./traceroute_2.1.0-2_mips64el.deb -y
     sudo env DEBIAN_FRONTEND=noninteractive chroot $mipsInstallerPath rm -rfv traceroute_2.1.0-2_mips64el.deb
     sudo env DEBIAN_FRONTEND=noninteractive chroot $mipsInstallerPath apt install dracut -y

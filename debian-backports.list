@@ -1,2 +1,2 @@
-deb https://mirrors.cernet.edu.cn/debian/ bookworm-backports main contrib non-free non-free-firmware
-# deb-src https://mirrors.cernet.edu.cn/debian/ bookworm-backports main contrib non-free non-free-firmware
+deb https://mirrors.aliyun.com/debian/ bookworm-backports main contrib non-free non-free-firmware
+# deb-src https://mirrors.aliyun.com/debian/ bookworm-backports main contrib non-free non-free-firmware

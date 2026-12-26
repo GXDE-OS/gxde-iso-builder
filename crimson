@@ -3,7 +3,7 @@ download_style apt
 finddebs_style from-indices
 variants - buildd fakechroot minbase
 keyring /usr/share/keyrings/debian-archive-keyring.gpg
-default_mirror http://mirrors.cernet.edu.cn/deepin/beige/
+default_mirror https://mirrors.hit.edu.cn/deepin/beige/
 
 # include common settings
 if [ -e "$DEBOOTSTRAP_DIR/scripts/debian-common" ]; then
