@@ -438,10 +438,12 @@ if [[ ! -f iso-template/${arch}-build.sh ]]; then
 fi
 cd iso-template/${arch}
 # 清空废弃文件
+# 上一轮可能留下 root 所有的文件（例如 sudo mv 进来的 squashfs），
+# 先确保这些目录归当前用户所有，避免普通用户删除失败导致打包中止。
+mkdir -p live deb
+sudo chown -R "$(id -u):$(id -g)" live deb
 rm -rfv live/*
 rm -rfv deb/*/
-mkdir -p live
-mkdir -p deb
 # 添加 deb 包
 cd deb
 ./addmore.py ../../../grub-deb/*.deb
