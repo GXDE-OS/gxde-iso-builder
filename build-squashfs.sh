@@ -391,6 +391,9 @@ installWithAptss install grub-common -y
 if [[ ${arch} == mips64el ]]; then
     installWithAptss install xserver-xorg-video-loongson -y
 fi
+# firmware-* 的 dpkg trigger 只会重建当前运行内核的 initrd（在 chroot 中
+# 等于最新内核），旧稳定内核的 initrd 会漏掉固件。这里显式重建所有内核。
+chrootCommand update-initramfs -u -k all
 # 清空临时文件
 installWithAptss autopurge fonts-noto-extra fonts-noto-ui-extra fonts-noto-cjk-extra -y
 installWithAptss autopurge -y
