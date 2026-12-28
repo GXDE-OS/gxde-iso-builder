@@ -281,14 +281,17 @@ sudo rm -rf $debianRootfsPath/var/lib/dpkg/info/plymouth-theme-gxde-logo.postins
 installWithAptss install live-task-recommended live-task-standard live-config-systemd \
     live-boot -y
 installWithAptss install live-config-gxde -y
-installWithAptss install fcitx5-frontend-all fcitx5-chinese-addons libime-bin libudisks2-qt5-0 fcitx5 -y
-installWithAptss install gxde-freewb -y
+installWithAptss install fcitx5-frontend-all libudisks2-qt5-0 fcitx5 -y
 # 当前 GXDE 源提供 WowType 及万象词库的架构是 amd64、arm64、i386；
+# 这些架构默认只保留 WowType；其他架构保留 fcitx5-chinese-addons 作为中文输入兜底，
 # loong64/riscv64 等待对应版本包发布，mips64el 保留现有输入法。
 # 显式安装万象词库，避免构建环境关闭 Recommends 后 ISO 缺少默认词库。
 case "${arch}" in
     amd64|arm64|i386)
         installWithAptss install wowtype wowtype-data-wanxiang -y
+        ;;
+    *)
+        installWithAptss install fcitx5-chinese-addons libime-bin -y
         ;;
 esac
 # 
@@ -345,6 +348,13 @@ fi
 # 卸载无用应用
 installWithAptss purge  mlterm mlterm-tiny deepin-terminal-gtk -y
 installWithAptss purge deepin-terminal ibus systemsettings -y
+# 默认输入法：去掉极点五笔；WowType 架构不再保留 fcitx5 拼音/码表引擎
+installWithAptss purge gxde-freewb freewb freewb-fcitx5 -y
+case "${arch}" in
+    amd64|arm64|i386)
+        installWithAptss purge fcitx5-chinese-addons fcitx5-pinyin fcitx5-table fcitx5-pinyin-gui libime-bin -y
+        ;;
+esac
 installWithAptss purge lightdm -y
 if sudo test -e "$debianRootfsPath/usr/lib/systemd/system/gxdm.service" && sudo test -x "$debianRootfsPath/usr/bin/gxdm"; then
     echo "/usr/bin/gxdm" | sudo tee "$debianRootfsPath/etc/X11/default-display-manager" > /dev/null
